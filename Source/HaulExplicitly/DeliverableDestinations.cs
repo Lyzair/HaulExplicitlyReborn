@@ -111,7 +111,7 @@ public class DeliverableDestinations
                 }
 
                 if (!itemsInCell.Any()) continue;
-                var itemInCell = (itemsInCell ?? throw new InvalidOperationException()).Single();
+                var itemInCell = (itemsInCell ?? throw new InvalidOperationException()).First();
                 int spaceAvail = itemInCell.def.stackLimit - itemInCell.stackCount;
                 if (!cellIsSameStackType || spaceAvail <= 0) continue;
                 partialCells.Add(cell);
